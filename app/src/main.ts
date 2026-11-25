@@ -1,6 +1,6 @@
 import type { HandoverModels } from "@spike/types";
 import { CSV_FILENAME, GAUGE_URL, TYPED_LINE } from "./fixture";
-import { describeRuntime, readAppCheckSettings, readFirebaseWebConfig } from "./env";
+import { describeRuntime, readAppCheckSettings, readFirebaseWebConfig, viteBuildEnv } from "./env";
 import { buildHealthReport, prepareSponsorModels, reportedRoute } from "./firebase-ai-adapter";
 import { cloudAllowed, startFirebase } from "./firebase-runtime";
 import { loadGaugeImage } from "./load-image";
@@ -15,7 +15,7 @@ import { clearAlert, mountApp, paintColumn, paintHealth, paintQueue, paintSummar
 const root = document.querySelector<HTMLElement>("#app");
 if (!root) throw new Error("Missing #app");
 
-const env = import.meta.env;
+const env = viteBuildEnv();
 const config = readFirebaseWebConfig(env);
 const appCheckSettings = readAppCheckSettings(env);
 const mock = config === null;

@@ -26,6 +26,26 @@ function present(value: string | undefined): string | null {
   return trimmed;
 }
 
+/**
+ * Static `import.meta.env.VITE_*` reads so Vite inlines them in a production
+ * build. Passing the whole `import.meta.env` object into a helper does not
+ * count as a static access, and the keys are dropped from the bundle.
+ */
+export function viteBuildEnv(): Record<string, string | undefined> {
+  return {
+    VITE_FIREBASE_API_KEY: import.meta.env.VITE_FIREBASE_API_KEY,
+    VITE_FIREBASE_AUTH_DOMAIN: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    VITE_FIREBASE_PROJECT_ID: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    VITE_FIREBASE_APP_ID: import.meta.env.VITE_FIREBASE_APP_ID,
+    VITE_FIREBASE_STORAGE_BUCKET: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    VITE_FIREBASE_MESSAGING_SENDER_ID: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    VITE_FIREBASE_APPCHECK_DEBUG_TOKEN: import.meta.env.VITE_FIREBASE_APPCHECK_DEBUG_TOKEN,
+    VITE_FIREBASE_APPCHECK_RECAPTCHA_SITE_KEY: import.meta.env.VITE_FIREBASE_APPCHECK_RECAPTCHA_SITE_KEY,
+    VITE_FIREBASE_APPCHECK_RECAPTCHA_ENTERPRISE_SITE_KEY:
+      import.meta.env.VITE_FIREBASE_APPCHECK_RECAPTCHA_ENTERPRISE_SITE_KEY,
+  };
+}
+
 /** Returns null when any required web config value is missing. That selects mock mode. */
 export function readFirebaseWebConfig(env: Record<string, string | undefined>): FirebaseWebConfig | null {
   const apiKey = present(env.VITE_FIREBASE_API_KEY);
