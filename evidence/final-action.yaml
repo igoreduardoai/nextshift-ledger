@@ -1,0 +1,8 @@
+kind: csv_export
+one_line: "Downloads a text-only handover CSV the morning stationary engineer opens in the existing shift spreadsheet."
+ran_in_sponsor_sandbox: false
+simulated: true
+observed_result: ""
+simulation_reason: "The CSV file is produced by the Vite app in mock mode on this machine. This run has no Firebase project, so the download was not executed inside a sponsor sandbox. Unit tests and the Playwright smoke test read that CSV text."
+delivery_alternative: "The morning engineer downloads nextshift-handover.csv from the hero screen and opens that text file in the shift spreadsheet."
+note: "Mid-build 2026-11-13. The download is a real file from the local app. It is simulated only in the sense that no Firebase project received it."

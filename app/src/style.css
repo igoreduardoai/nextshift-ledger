@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/geist-mono/400.css";
+
+@theme {
+  --color-bg: #f7f9fb;
+  --color-surface: #ffffff;
+  --color-subtle: #f2f4f7;
+  --color-ink: #0f1b2d;
+  --color-muted: #475467;
+  --color-line: #d0d5dd;
+  --color-control: #667085;
+  --color-primary: #0f6b6b;
+  --color-primary-hover: #0b5555;
+  --color-focus: #2563eb;
+  --color-ok: #067647;
+  --color-ok-bg: #ecfdf3;
+  --color-wait: #93370d;
+  --color-wait-bg: #fffaeb;
+  --color-cloud: #175cd3;
+  --color-cloud-bg: #eff8ff;
+  --color-idle: #344054;
+  --color-idle-bg: #f2f4f7;
+  --color-mock: #5925dc;
+  --color-mock-bg: #f4f3ff;
+  --color-err: #b42318;
+  --color-err-bg: #fef3f2;
+  --color-code: #f2f4f7;
+  --color-code-ink: #1d2939;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-testid="result-summary"] > * { animation: rise 240ms ease-out both; }
+  @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+}

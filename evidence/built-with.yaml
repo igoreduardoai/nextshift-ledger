@@ -1,0 +1,23 @@
+tags:
+  - Firebase
+  - Firebase AI Logic
+  - Firebase App Check
+  - Vite
+  - TypeScript
+  - JavaScript
+  - Chrome
+  - Tailwind CSS
+  - IndexedDB
+  - Playwright
+count: 10
+target: 12
+note: >
+  Tags that are actually in this package or used to host/test it.
+  Gemini and reCAPTCHA Enterprise are wired in source but were not
+  executed on the public host as of 2026-11-25 (that host is mock mode).
+  They are not listed here as a "used in the running demo" claim.
+  Vercel hosts the current URL; it is the host, not an application
+  library, so it is omitted. axe-core and Lighthouse are test tools,
+  also omitted. This file stays below the advisory target of twelve
+  rather than padding with unused products (Firestore, Authentication,
+  and Remote Config are not called).

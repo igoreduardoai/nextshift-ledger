@@ -1,0 +1,35 @@
+{
+  "id": "holdout-04-ef8-cloud",
+  "observation": "EF-8 handover. Leave the roof disconnect on. ROOMTOKEN-HOLDOUT-04.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-04",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDQ=",
+    "fileName": "synth-holdout-04.jpg",
+    "imageToken": "nextshift-image-holdout-04",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-04",
+      "exif": "EXIFTOKEN-HOLDOUT-04",
+      "gps": "GPSTOKEN-HOLDOUT-04"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"EF-8\", \"reading\": \"1500 rpm\", \"action\": \"Leave the roof disconnect on.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "EF-8",
+      "reading": "1500 rpm",
+      "action": "Leave the roof disconnect on."
+    },
+    "mustNotRead": []
+  }
+}

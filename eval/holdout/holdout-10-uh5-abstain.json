@@ -1,0 +1,38 @@
+{
+  "id": "holdout-10-uh5-abstain",
+  "observation": "UH-5 handover. Typed gauge text 70°F. Leave the cabinet closed. ROOMTOKEN-HOLDOUT-10.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-10",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMTA=",
+    "fileName": "synth-holdout-10.jpg",
+    "imageToken": "nextshift-image-holdout-10",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-10",
+      "exif": "EXIFTOKEN-HOLDOUT-10",
+      "gps": "GPSTOKEN-HOLDOUT-10"
+    }
+  },
+  "online": false,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"UH-5\", \"reading\": \"high side\", \"action\": \"Leave the cabinet closed.\"}"
+  },
+  "expected": {
+    "route": "abstain",
+    "cloudCalled": false,
+    "abstain": true,
+    "ledgerIncludes": "No value was guessed",
+    "fields": {
+      "equipment_id": "UH-5",
+      "reading": "",
+      "action": "Leave the cabinet closed."
+    },
+    "mustNotRead": [
+      "70°F",
+      "high side"
+    ]
+  }
+}

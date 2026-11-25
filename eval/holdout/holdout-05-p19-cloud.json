@@ -1,0 +1,35 @@
+{
+  "id": "holdout-05-p19-cloud",
+  "observation": "P-19 handover. Leave the seal water open. ROOMTOKEN-HOLDOUT-05.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-05",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDU=",
+    "fileName": "synth-holdout-05.jpg",
+    "imageToken": "nextshift-image-holdout-05",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-05",
+      "exif": "EXIFTOKEN-HOLDOUT-05",
+      "gps": "GPSTOKEN-HOLDOUT-05"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"P-19\", \"reading\": \"55 kPa\", \"action\": \"Leave the seal water open.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "P-19",
+      "reading": "55 kPa",
+      "action": "Leave the seal water open."
+    },
+    "mustNotRead": []
+  }
+}

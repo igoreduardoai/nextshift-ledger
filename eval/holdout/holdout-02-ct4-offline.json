@@ -1,0 +1,35 @@
+{
+  "id": "holdout-02-ct4-offline",
+  "observation": "CT-4 handover. Keep the makeup valve in auto. ROOMTOKEN-HOLDOUT-02.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-02",
+  "image": {
+    "mimeType": "image/png",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDI=",
+    "fileName": "synth-holdout-02.png",
+    "imageToken": "nextshift-image-holdout-02",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-02",
+      "exif": "EXIFTOKEN-HOLDOUT-02",
+      "gps": "GPSTOKEN-HOLDOUT-02"
+    }
+  },
+  "online": false,
+  "appCheckAllowsCloud": false,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"CT-4\", \"reading\": \"68%\", \"action\": \"Keep the makeup valve in auto.\"}"
+  },
+  "expected": {
+    "route": "offline_queue",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "the browser is offline",
+    "fields": {
+      "equipment_id": "CT-4",
+      "reading": "68%",
+      "action": "Keep the makeup valve in auto."
+    },
+    "mustNotRead": []
+  }
+}

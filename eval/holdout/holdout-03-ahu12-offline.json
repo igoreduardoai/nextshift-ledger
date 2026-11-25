@@ -1,0 +1,35 @@
+{
+  "id": "holdout-03-ahu12-offline",
+  "observation": "AHU-12 handover. Leave the outdoor damper closed. ROOMTOKEN-HOLDOUT-03.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-03",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDM=",
+    "fileName": "synth-holdout-03.jpg",
+    "imageToken": "nextshift-image-holdout-03",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-03",
+      "exif": "EXIFTOKEN-HOLDOUT-03",
+      "gps": "GPSTOKEN-HOLDOUT-03"
+    }
+  },
+  "online": false,
+  "appCheckAllowsCloud": false,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"AHU-12\", \"reading\": \"48F\", \"action\": \"Leave the outdoor damper closed.\"}"
+  },
+  "expected": {
+    "route": "offline_queue",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "the browser is offline",
+    "fields": {
+      "equipment_id": "AHU-12",
+      "reading": "48F",
+      "action": "Leave the outdoor damper closed."
+    },
+    "mustNotRead": []
+  }
+}

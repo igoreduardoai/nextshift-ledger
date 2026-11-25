@@ -1,0 +1,144 @@
+{
+  "project": "NextShift Ledger",
+  "event": "#BuildHybridAI 2026 (Google / Firebase)",
+  "stage": "idea",
+  "spec_id": "winner-gap-2026-11-09-v2",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "blocking_failed": [],
+  "advisory_passed": 1,
+  "advisory_total": 2,
+  "advisory_score": 0.5,
+  "advisory_target": 0.7,
+  "override": null,
+  "warnings": [
+    "ADVISORY_BELOW_TARGET: advisory 1/2 (0.50) is below 0.70."
+  ],
+  "items": [
+    {
+      "id": "B1-storyboard",
+      "title": "Hero screen shows input, transformation, and result",
+      "severity": "blocking",
+      "status": "PASS",
+      "reason": "Hero storyboard names the input, the transformation, and the result.",
+      "evidence": "evidence/hero-storyboard.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "B2-final-action",
+      "title": "Final output is delivered into someone's workflow, not left on the jury page",
+      "severity": "blocking",
+      "status": "PASS",
+      "reason": "Final action is delivered into a workflow as csv_export: Downloads a text-only handover CSV the morning stationary engineer opens in the existing shift spreadsheet.",
+      "evidence": "evidence/final-action.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "B3-sponsor-depth",
+      "title": "At least three sponsor capabilities, each with its own critical-path role, plus one unexpected capability",
+      "severity": "blocking",
+      "status": "PASS",
+      "reason": "5 critical-path capabilities, an unexpected capability, and a with/without plan.",
+      "evidence": "evidence/sponsor-matrix.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "B4-not-obvious",
+      "title": "Idea is not the use case the sponsor already advertises, or the unexpected angle is written down",
+      "severity": "blocking",
+      "status": "PASS",
+      "reason": "Sponsor already advertises the obvious use case; an unexpected angle is written down.",
+      "evidence": "evidence/not-obvious.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "B4-vertical",
+      "title": "One named role, one task, one current workaround",
+      "severity": "blocking",
+      "status": "PASS",
+      "reason": "Vertical user: Night-shift stationary engineer in a commercial high-rise; task and current workaround are written down.",
+      "evidence": "evidence/vertical.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "B6-rules-early",
+      "title": "Eligibility, rules, and visibility read from the official source, in CST",
+      "severity": "blocking",
+      "status": "PASS",
+      "reason": "Official rules read on 2026-11-12 (America/Chicago).",
+      "evidence": "evidence/rules-early.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "B7-external-confirmation",
+      "title": "A result is confirmed outside our own checks before D-3",
+      "severity": "blocking",
+      "status": "PASS",
+      "reason": "External confirmation plan: A person who is not the author loads the Chrome web app, runs the same synthetic gauge JPEG in airplane mode and again online, and confirms both ledger rows say the image stayed on device, the cloud request contains no image part, and the morning-engineer sign-in can open the text-only CSV. by 2026-11-26.",
+      "evidence": "evidence/external-confirmation.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "R-alternatives",
+      "title": "Three alternative ideas and the reason this one was chosen",
+      "severity": "advisory",
+      "status": "PASS",
+      "reason": "Three alternatives are recorded, with the reason this one was chosen.",
+      "evidence": "evidence/alternatives.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    },
+    {
+      "id": "R-teammate",
+      "title": "A teammate was sought at kickoff; nothing was posted without the owner's OK",
+      "severity": "advisory",
+      "status": "FAIL",
+      "reason": "evidence/teammate.yaml: sought_at_kickoff is not true.",
+      "evidence": "evidence/teammate.yaml",
+      "stages": [
+        "idea",
+        "mid",
+        "submit"
+      ]
+    }
+  ],
+  "limits": [
+    "A checked box is not evidence. Missing evidence fails the item.",
+    "Scripted judges are simulations, not proof. This command never calls a model.",
+    "Without --probe, a health status is a recorded claim, not a live check.",
+    "Screenshot files are counted, not visually verified.",
+    "Already-submitted or frozen packages (package.yaml status submitted or frozen) are out of scope and are not scored.",
+    "GATE_PRIVATE_DENYLIST, when set, is an untracked extra denylist (one substring per line). Do not commit it, and do not write a street address into this repo."
+  ]
+}

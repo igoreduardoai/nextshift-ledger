@@ -1,0 +1,35 @@
+{
+  "id": "dev-17-uh-cloud",
+  "observation": "UH-2 handover. Check the setpoint, then log it. ROOMTOKEN-DEV-17.",
+  "roomToken": "ROOMTOKEN-DEV-17",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xNw==",
+    "fileName": "synth-dev-17.jpg",
+    "imageToken": "nextshift-image-dev-17",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-17",
+      "exif": "EXIFTOKEN-DEV-17",
+      "gps": "GPSTOKEN-DEV-17"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"UH-2\", \"reading\": \"55°F\", \"action\": \"Check the setpoint, then log it.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "UH-2",
+      "reading": "55°F",
+      "action": "Check the setpoint, then log it."
+    },
+    "mustNotRead": []
+  }
+}

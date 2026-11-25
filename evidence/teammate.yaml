@@ -1,0 +1,6 @@
+sought_at_kickoff: false
+channel: "No Discord, Devpost, or other post has been drafted."
+posted: false
+owner_ok_required_before_post: true
+owner_ok: false
+note: "No teammate was sought at kickoff. Solo unless the owner later approves a post. This file records that fact. It is expected to fail the advisory teammate check. Rechecked 2026-11-22: this run did not draft or publish a Discord, Devpost, or other teammate post, and sought_at_kickoff stays false."

@@ -1,0 +1,23 @@
+url: "https://nextshift-ledger.vercel.app"
+replay:
+  present: false
+monitor:
+  workflow: ""
+  cron: ""
+  until_judging_ends: false
+access:
+  mode: "public"
+note: >
+  Verified 2026-11-25 America/Chicago by unauthenticated GET.
+  https://nextshift-ledger.vercel.app/health returned HTTP 200,
+  content-type application/json, body
+  {"status":"ok","service":"nextshift-ledger","mode":"mock"}.
+  Response last-modified Mon, 23 Nov 2026 19:09:18 GMT
+  (1:09 P.M. America/Chicago). The HTML title is NextShift Ledger.
+  The built JavaScript contains the redesign tokens and "Draft handover",
+  and contains no Firebase apiKey, authDomain, projectId, or appId
+  string literals, so this host is the 2026-11-23 prebuilt mock deploy.
+  /?judge=1 is on the same host and does not ask for a key.
+  A rebuild that inlines the VITE_FIREBASE_* values, plus a matching
+  dist/health with mode=firebase, is required before this URL calls
+  Firebase AI Logic. This file does not claim that call has been made.

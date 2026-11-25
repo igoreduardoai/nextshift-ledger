@@ -1,0 +1,35 @@
+{
+  "id": "dev-15-rf-offline",
+  "observation": "RF-1 handover. Leave the strainer in place. ROOMTOKEN-DEV-15.",
+  "roomToken": "ROOMTOKEN-DEV-15",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xNQ==",
+    "fileName": "synth-dev-15.jpg",
+    "imageToken": "nextshift-image-dev-15",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-15",
+      "exif": "EXIFTOKEN-DEV-15",
+      "gps": "GPSTOKEN-DEV-15"
+    }
+  },
+  "online": false,
+  "appCheckAllowsCloud": false,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"RF-1\", \"reading\": \"12.5 gpm\", \"action\": \"Leave the strainer in place.\"}"
+  },
+  "expected": {
+    "route": "offline_queue",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "the browser is offline",
+    "fields": {
+      "equipment_id": "RF-1",
+      "reading": "12.5 gpm",
+      "action": "Leave the strainer in place."
+    },
+    "mustNotRead": []
+  }
+}

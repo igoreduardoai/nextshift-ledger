@@ -1,0 +1,35 @@
+{
+  "id": "dev-12-cu-cloud",
+  "observation": "CU-4 handover. Leave the drive in auto. ROOMTOKEN-DEV-12.",
+  "roomToken": "ROOMTOKEN-DEV-12",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xMg==",
+    "fileName": "synth-dev-12.jpg",
+    "imageToken": "nextshift-image-dev-12",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-12",
+      "exif": "EXIFTOKEN-DEV-12",
+      "gps": "GPSTOKEN-DEV-12"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"CU-4\", \"reading\": \"60 Hz\", \"action\": \"Leave the drive in auto.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "CU-4",
+      "reading": "60 Hz",
+      "action": "Leave the drive in auto."
+    },
+    "mustNotRead": []
+  }
+}

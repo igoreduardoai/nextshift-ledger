@@ -1,0 +1,35 @@
+{
+  "id": "dev-21-sf-appcheck",
+  "observation": "SF-1 handover. Leave the access door latched. ROOMTOKEN-DEV-21.",
+  "roomToken": "ROOMTOKEN-DEV-21",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0yMQ==",
+    "fileName": "synth-dev-21.jpg",
+    "imageToken": "nextshift-image-dev-21",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-21",
+      "exif": "EXIFTOKEN-DEV-21",
+      "gps": "GPSTOKEN-DEV-21"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": false,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"SF-1\", \"reading\": \"15 cfm\", \"action\": \"Leave the access door latched.\"}"
+  },
+  "expected": {
+    "route": "on_device",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "App Check did not allow the cloud call",
+    "fields": {
+      "equipment_id": "SF-1",
+      "reading": "15 cfm",
+      "action": "Leave the access door latched."
+    },
+    "mustNotRead": []
+  }
+}

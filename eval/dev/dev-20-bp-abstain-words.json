@@ -1,0 +1,38 @@
+{
+  "id": "dev-20-bp-abstain-words",
+  "observation": "BP-4 handover. Typed gauge text 208 V. Call the morning engineer. ROOMTOKEN-DEV-20.",
+  "roomToken": "ROOMTOKEN-DEV-20",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0yMA==",
+    "fileName": "synth-dev-20.jpg",
+    "imageToken": "nextshift-image-dev-20",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-20",
+      "exif": "EXIFTOKEN-DEV-20",
+      "gps": "GPSTOKEN-DEV-20"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "see the gauge"
+  },
+  "expected": {
+    "route": "abstain",
+    "cloudCalled": false,
+    "abstain": true,
+    "ledgerIncludes": "No value was guessed",
+    "fields": {
+      "equipment_id": "",
+      "reading": "",
+      "action": ""
+    },
+    "mustNotRead": [
+      "208 V",
+      "see the gauge"
+    ]
+  }
+}

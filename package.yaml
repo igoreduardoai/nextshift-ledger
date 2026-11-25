@@ -1,0 +1,20 @@
+project: "NextShift Ledger"
+event: "#BuildHybridAI 2026 (Google / Firebase)"
+status: submit-prep
+links:
+  demo_url: "https://nextshift-ledger.vercel.app"
+  health_url: "https://nextshift-ledger.vercel.app/health"
+  repo_url: ""
+  video_url: ""
+  rules_url: https://firebasehybridaihackathon.devpost.com/rules
+  sponsor_page_url: https://firebase.google.com/docs/ai-logic/hybrid-on-device-inference
+platform: "Web (Chrome desktop)"
+notes: >
+  Official rules reread 2026-11-25 America/Chicago. Deadline 30 Nov 2026
+  4:00 P.M. America/Chicago (2:00 P.M. Pacific Time). Submit by 3:00 P.M.
+  America/Chicago that day. Hosted demo exists and remains mock mode
+  (GET /health, 2026-11-25). Firebase config is not baked into that
+  deploy. Private monorepo; no public repo URL yet; no YouTube URL.
+  Author is Igor Eduardo. New work for this submission period. Synthetic
+  gauge JPEG only. No PHI. Do not name a company in the repo, README,
+  video, or Devpost description. Platform to select: Web (Chrome).

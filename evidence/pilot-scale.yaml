@@ -1,0 +1,2 @@
+case_count: 32
+note: "32 synthetic handover fixtures: 22 in eval/dev and 10 in eval/holdout. They are authored cases, not reports from a stationary engineer. No one has been interviewed."

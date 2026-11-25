@@ -1,0 +1,38 @@
+{
+  "id": "dev-10-vav-abstain-approx",
+  "observation": "VAV-12 handover. Typed gauge text 118 psi. Open the damper. ROOMTOKEN-DEV-10.",
+  "roomToken": "ROOMTOKEN-DEV-10",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xMA==",
+    "fileName": "synth-dev-10.jpg",
+    "imageToken": "nextshift-image-dev-10",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-10",
+      "exif": "EXIFTOKEN-DEV-10",
+      "gps": "GPSTOKEN-DEV-10"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"VAV-12\", \"reading\": \"118 psi approx\", \"action\": \"Open the damper.\"}"
+  },
+  "expected": {
+    "route": "abstain",
+    "cloudCalled": false,
+    "abstain": true,
+    "ledgerIncludes": "No value was guessed",
+    "fields": {
+      "equipment_id": "VAV-12",
+      "reading": "",
+      "action": "Open the damper."
+    },
+    "mustNotRead": [
+      "118 psi",
+      "118 psi approx"
+    ]
+  }
+}

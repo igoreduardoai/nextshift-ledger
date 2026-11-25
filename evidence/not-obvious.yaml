@@ -1,0 +1,10 @@
+sponsor_page_url: https://firebase.google.com/docs/ai-logic/hybrid-on-device-inference
+sponsor_already_advertises: true
+use_case_compared: "Hybrid on-device inference for privacy and offline text-and-image prompts, as written on the Firebase AI Logic hybrid page (enhanced privacy, offline functionality, JPEG or PNG plus text, and a single mode that falls back). Checked 2026-11-12."
+unexpected_angle: "That page offers one model that falls back so a prompt still runs offline or in the cloud. It does not show two deliberate modes for the same request, a ledger row that says the image stayed on device while a second call sends only text, or a CSV the next shift opens. Silent fallback is the documented feature. Refusing the image on purpose, even when the network is up, is the product."
+page_also_checked: https://firebase.google.com/docs/ai-logic
+gallery_check_note: "Idea stage did not count the gallery. The mid-build check is the gallery_check mapping below."
+gallery_check:
+  date: "2026-11-22"
+  where: "https://firebasehybridaihackathon.devpost.com/project-gallery"
+  note: "Opened that URL on 2026-11-13, 2026-11-16, and 2026-11-22. Each time the page said the hackathon managers have not published this gallery yet. The 2026-11-22 fetch still contained the sentence that the managers have not published this gallery. competitors_with_same_differentiator and differentiator_common stay unset. A count of zero would mean no published entry shows this differentiator, and an unpublished gallery does not establish that. The participant total in the page chrome is not a count of this differentiator. Discord was not opened. Screenshots in docs/gallery/ are Playwright captures of this mock app, not other entries."

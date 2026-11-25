@@ -1,0 +1,67 @@
+# winner-gap gate — NextShift Ledger — stage mid
+spec: winner-gap-2026-11-09-v2
+event: #BuildHybridAI 2026 (Google / Firebase)
+
+## Blocking
+- [PASS] B1-storyboard: Hero screen shows input, transformation, and result
+  Hero storyboard names the input, the transformation, and the result.
+  evidence: evidence/hero-storyboard.yaml
+- [FAIL] B1-five-second: One person names the product from the hero screen with no narration
+  evidence/five-second.yaml: unaided must be true; what_they_said is missing; witness_role is missing.
+  evidence: evidence/five-second.yaml
+- [PASS] B2-final-action: Final output is delivered into someone's workflow, not left on the jury page
+  Final action is delivered into a workflow as csv_export: Downloads a text-only handover CSV the morning stationary engineer opens in the existing shift spreadsheet.
+  evidence: evidence/final-action.yaml
+- [PASS] B3-sponsor-depth: At least three sponsor capabilities, each with its own critical-path role, plus one unexpected capability
+  5 critical-path capabilities, each with its own role; image bytes that leave the browser: without 22147, with 0.
+  evidence: evidence/sponsor-matrix.yaml
+- [PASS] B4-not-obvious: Idea is not the use case the sponsor already advertises, or the unexpected angle is written down
+  Sponsor already advertises the obvious use case; an unexpected angle is written down.
+  evidence: evidence/not-obvious.yaml
+- [PASS] B4-vertical: One named role, one task, one current workaround
+  Vertical user: Night-shift stationary engineer in a commercial high-rise; task and current workaround are written down.
+  evidence: evidence/vertical.yaml
+- [FAIL] B4-gallery-check: Mid-build gallery or Discord check of the differentiator
+  evidence/not-obvious.yaml: gallery_check competitors_with_same_differentiator must be a number; differentiator_common must be true or false.
+  evidence: evidence/not-obvious.yaml
+- [FAIL] B5-demo-health: Jury runs the demo in one click without our key, on a stable URL with /health
+  evidence/demo-health.yaml: url must be https.
+  evidence: evidence/demo-health.yaml
+- [PASS] B6-rules-early: Eligibility, rules, and visibility read from the official source, in CST
+  Official rules read on 2026-11-12 (America/Chicago).
+  evidence: evidence/rules-early.yaml
+- [FAIL] B7-external-confirmation: A result is confirmed outside our own checks before D-3
+  evidence/external-confirmation.yaml: a named confirmer or benchmark is missing.
+  evidence: evidence/external-confirmation.yaml
+
+## Advisory
+- [PASS] R-alternatives: Three alternative ideas and the reason this one was chosen
+  Three alternatives are recorded, with the reason this one was chosen.
+  evidence: evidence/alternatives.yaml
+- [FAIL] R-teammate: A teammate was sought at kickoff; nothing was posted without the owner's OK
+  evidence/teammate.yaml: sought_at_kickoff is not true.
+  evidence: evidence/teammate.yaml
+- [FAIL] R-iteration: Iteration log against a real signal, not a scripted judge
+  evidence/iteration-log.yaml: 0 real-signal round(s) and 2 scripted. Need at least 3 rounds against a real signal. Scripted judges are simulations, not proof.
+  evidence: evidence/iteration-log.yaml
+- [PASS] R-validation: Recorded pytest, Playwright, axe, Lighthouse, and untouched gold/holdout
+  Recorded validation meets the thresholds. This command did not re-run the suites.
+  evidence: evidence/validation.yaml
+- [PASS] R-not-tiny-pilot: Evidence that this is more than a handful of our own cases
+  32 cases recorded, more than a handful.
+  evidence: evidence/pilot-scale.yaml
+
+Blocking failed: B1-five-second, B4-gallery-check, B5-demo-health, B7-external-confirmation
+Advisory: 3/5 (0.60); target >= 0.70
+Verdict: FAIL
+
+## Warnings
+- ADVISORY_BELOW_TARGET: advisory 3/5 (0.60) is below 0.70.
+
+## Limits
+- A checked box is not evidence. Missing evidence fails the item.
+- Scripted judges are simulations, not proof. This command never calls a model.
+- Without --probe, a health status is a recorded claim, not a live check.
+- Screenshot files are counted, not visually verified.
+- Already-submitted or frozen packages (package.yaml status submitted or frozen) are out of scope and are not scored.
+- GATE_PRIVATE_DENYLIST, when set, is an untracked extra denylist (one substring per line). Do not commit it, and do not write a street address into this repo.

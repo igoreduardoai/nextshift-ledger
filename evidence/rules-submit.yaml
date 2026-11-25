@@ -1,0 +1,28 @@
+repo_anonymous_test: "not-public"
+video_anonymous_test: "not-run"
+license_required: true
+license_present: true
+license_name: Apache-2.0
+deadline_reread_on: "2026-11-25"
+deadline_timezone: America/Chicago
+note: >
+  Official rules, FAQs, and overview reread 2026-11-25 from
+  https://firebasehybridaihackathon.devpost.com/rules,
+  https://firebasehybridaihackathon.devpost.com/details/faqs,
+  and https://firebasehybridaihackathon.devpost.com/.
+  Submission still ends 2:00 P.M. Pacific Time on 30 Nov 2026,
+  which is 4:00 P.M. America/Chicago. Leave a one-hour margin:
+  do not submit after 3:00 P.M. America/Chicago that day.
+  An unauthenticated GET of https://github.com/igoreduardoai/hackathon-lab
+  still returns HTTP 404, so the monorepo is not visibly public.
+  Apache-2.0 LICENSE sits in this package, not at the monorepo root,
+  so GitHub would not show a license in the About section even if
+  hackathon-lab were made public. Do not make the monorepo public;
+  publish a dedicated NextShift repo with LICENSE at the root.
+  Local recordings exist under docs/demo/ and the 2026-11-23 mp4
+  files; none is a public YouTube URL, so the anonymous video test
+  was not run. Official wording requires the video to be publicly
+  visible on YouTube. Unlisted may work for a Devpost link but is
+  stricter-risk than Public. This file stays failing until the
+  dedicated repo is public and the YouTube URL is checked in a
+  private window.

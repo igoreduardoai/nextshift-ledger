@@ -1,0 +1,7 @@
+pytest: "pass"
+playwright_e2e: "pass"
+axe_violations: 0
+lighthouse_hero: 97
+gold_untouched: true
+holdout_untouched: true
+note: "Re-run 2026-11-22 on Node v22.23.4, mock mode, no Firebase key: spike Vitest 18 passed, app Vitest 30 passed (dev 22/22, holdout 10/10), pytest eval/test_freeze.py 4 passed, Playwright 6 passed including axe-core with 0 violations. Lighthouse was not re-run; lighthouse_hero 97 is still the 2026-11-16 local preview score. eval/SHA256SUMS was not edited. Recorded 2026-11-16 on Node v22.23.4, mock mode, no Firebase key. pytest: eval/test_freeze.py, 4 passed locally (checksums, sizes, disjoint ids, and the Vitest eval file). The Vitest step skips when app/node_modules is absent, which is the repository gate job. Vitest eval/dev 22/22 and eval/holdout 10/10. SHA256SUMS sha256 6ac255d886beb4fe22cce3b6e38204b1a95614747583eee08a832fa6d56f19a9 was written before that score. No holdout file was edited afterward, and the dev files were not edited to chase a result. Playwright 6 passed, including axe-core with 0 violations on the initial hero, judge mode, and a 390px judge-mode viewport. lighthouse_hero is the desktop performance score from one Lighthouse 13.6.0 run of http://127.0.0.1:4173/?judge=1. Accessibility 100, best-practices 100, seo 100. That URL is a local preview, not a public host. Spike unit tests 18 passed. App unit tests 18 passed. This file is a record. The gate does not re-run the suites."

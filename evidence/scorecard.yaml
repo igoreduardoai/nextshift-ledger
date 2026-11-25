@@ -1,0 +1,58 @@
+criteria:
+  - name: Technological Implementation
+    official: "How well is the project built, and how effectively does it use Firebase AI Logic hybrid inference as part of the solution?"
+    self_score: null
+    what_works: >
+      Source imports and calls firebase/ai getAI and getGenerativeModel.
+      Photo step is InferenceMode.ONLY_ON_DEVICE. Text step is
+      InferenceMode.PREFER_ON_DEVICE with inCloudParams.model
+      gemini-3.5-flash-lite. Image bytes are stripped before generateContent.
+      App Check is initialized with ReCaptchaEnterpriseProvider when the
+      Enterprise site key is present. Offline queue and CSV export are tested.
+    what_did_not_work: >
+      The public host https://nextshift-ledger.vercel.app still serves mock
+      mode (GET /health mode=mock, 2026-11-25). Judges who only open the
+      hosted URL will not see a live hybrid call. Gemini Nano was not
+      downloaded in the recorded tests. Remote Config, Firestore, and
+      Authentication are not called. Single platform (Web/Chrome) only.
+  - name: Design
+    official: "Does the project deliver a complete, coherent product experience, not just a technical proof of concept?"
+    self_score: null
+    what_works: >
+      2026-11-23 redesign: light tokens, result first, one primary button
+      (Draft handover), raw SDK excerpts behind Show source, CSV as the
+      morning-shift output, airplane and online side by side. Live CSS
+      includes #F7F9FB, #0F1B2D, #0F6B6B. Playwright axe 0 violations
+      on the redesign branch (recorded in PR #10).
+    what_did_not_work: >
+      Small mono "Photo path" / "Text path" lines still show requestedMode
+      tokens under the chips, because tests assert those strings. The
+      2026-11-23 local videos narrate a hosted Firebase demo that the
+      public host does not currently provide. Do not upload those cuts
+      as-is.
+  - name: Potential Impact
+    official: "Does the project make a credible, specific case for solving a real problem for a real audience, and does the solution address it based on what's demonstrated?"
+    self_score: null
+    what_works: >
+      Named role, task, and current workaround: night-shift stationary
+      engineer, basement handover, paper log and whiteboard copied into
+      the shift spreadsheet. Demo shows airplane vs online, photo staying
+      on device, and a text-only CSV.
+    what_did_not_work: >
+      No stationary engineer has been interviewed. Demand is unknown.
+      No adoption number. No named third-party confirmer. Do not invent
+      users, pilots, or metrics to fill this gap.
+  - name: Quality of the Idea
+    official: "Is this a creative, non-obvious use of Firebase AI Logic, and does the team show genuine understanding of the problem space?"
+    self_score: null
+    what_works: >
+      The photo stays ONLY_ON_DEVICE even when the network is back, instead
+      of a silent cloud fallback of the image. Cloud text is allow-listed
+      fields only. That is a design reason tied to a basement with no signal.
+    what_did_not_work: >
+      The official project gallery was still unpublished on 2026-11-25, so
+      no competitor count is recorded. Understanding of the job is from
+      the written vertical, not from an interview.
+note: >
+  Scores are left null. This is a record of evidence and gaps, not a
+  made-up 1-5 from a person who has not judged the official form.

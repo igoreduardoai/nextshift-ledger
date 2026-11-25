@@ -1,0 +1,19 @@
+official_rules_url: https://firebasehybridaihackathon.devpost.com/rules
+read_on: "2026-11-12"
+timezone: America/Chicago
+source_checked: official
+eligibility_notes: >
+  Official rules page read 2026-11-12. Open to people above the age of majority
+  who are not residents of Brazil, Italy, Quebec, Crimea, Cuba, Iran, Syria,
+  North Korea, Sudan, Belarus, or Russia, and not otherwise OFAC-barred, and
+  who are not Google or Devpost contest entities. This file does not re-prove
+  the entrant's country of residence. Free tier: the rules state Firebase AI
+  Logic and Gemini Nano 4 can be used at no cost. This package does not use
+  the Google Account Quota form, because fees can accrue outside a sprint.
+  Submission period ends 2:00 P.M. PT on Nov 30, 2026, which is 4:00 P.M.
+  America/Chicago. Judging is Dec 10, 2026 9:00 A.M. PT through Dec 16, 2026
+  2:00 P.M. PT. Winners on or around Dec 21, 2026. New work only, with any
+  pre-existing code disclosed. No production API keys and no PII in the repo.
+visibility_required: "Public GitHub or GitLab repo with an open source license file (Apache preferred), English materials, and a public YouTube video no longer than 3 minutes."
+deadline_as_read: "Submission Period: Nov 11, 2026 (01:30 P.M. Pacific Time) – Nov 30, 2026 (2:00 P.M. Pacific Time)."
+judging_criteria_as_read: "Equally weighted, scored 1 to 5: Technological Implementation (how effectively it uses Firebase AI Logic hybrid inference), Design (complete coherent product, not a proof of concept), Potential Impact (credible specific case for a real problem for a real audience, based on what is demonstrated), Quality of the Idea (creative, non-obvious, genuine understanding of the problem)."

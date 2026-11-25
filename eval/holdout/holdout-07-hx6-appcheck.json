@@ -1,0 +1,35 @@
+{
+  "id": "holdout-07-hx6-appcheck",
+  "observation": "HX-6 handover. Leave the steam valve as found. ROOMTOKEN-HOLDOUT-07.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-07",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDc=",
+    "fileName": "synth-holdout-07.jpg",
+    "imageToken": "nextshift-image-holdout-07",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-07",
+      "exif": "EXIFTOKEN-HOLDOUT-07",
+      "gps": "GPSTOKEN-HOLDOUT-07"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": false,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"HX-6\", \"reading\": \"110F\", \"action\": \"Leave the steam valve as found.\"}"
+  },
+  "expected": {
+    "route": "on_device",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "App Check did not allow the cloud call",
+    "fields": {
+      "equipment_id": "HX-6",
+      "reading": "110F",
+      "action": "Leave the steam valve as found."
+    },
+    "mustNotRead": []
+  }
+}

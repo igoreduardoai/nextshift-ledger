@@ -1,0 +1,8 @@
+horizontal_tool: false
+person_role: "Night-shift stationary engineer in a commercial high-rise"
+task: "Write the mechanical-room handover (which equipment, the reading, and what the morning engineer must do) before leaving the basement, where the phone has no usable signal."
+workaround: "A paper log and a whiteboard in the mechanical room. The morning engineer copies that into the shift spreadsheet after the night engineer is back upstairs."
+why_on_device: "Two design reasons, not measured demand. The mechanical room is offline, so the line has to be drafted beside the equipment. The photo shows panels, key boxes, and suite numbers that the building does not allow into a cloud model. The image stays on the device in airplane mode and when the phone is back online."
+summary: "NextShift Ledger drafts the night handover on device from a synthetic gauge photo and a typed line, keeps the photo on the device, and gives the morning engineer a text-only CSV."
+vertical_user: "Night-shift stationary engineer handing a mechanical room to the morning engineer"
+demand_note: "No stationary engineer has been interviewed. How many people do this, and whether they would switch off the notepad, are unknown."

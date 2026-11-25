@@ -1,0 +1,35 @@
+{
+  "id": "holdout-01-chwp9-offline",
+  "observation": "CHWP-9 handover. Leave the coupling guard on. ROOMTOKEN-HOLDOUT-01.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-01",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDE=",
+    "fileName": "synth-holdout-01.jpg",
+    "imageToken": "nextshift-image-holdout-01",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-01",
+      "exif": "EXIFTOKEN-HOLDOUT-01",
+      "gps": "GPSTOKEN-HOLDOUT-01"
+    }
+  },
+  "online": false,
+  "appCheckAllowsCloud": false,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"CHWP-9\", \"reading\": \"92 psi\", \"action\": \"Leave the coupling guard on.\"}"
+  },
+  "expected": {
+    "route": "offline_queue",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "the browser is offline",
+    "fields": {
+      "equipment_id": "CHWP-9",
+      "reading": "92 psi",
+      "action": "Leave the coupling guard on."
+    },
+    "mustNotRead": []
+  }
+}

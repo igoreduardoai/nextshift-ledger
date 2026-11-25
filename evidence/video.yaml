@@ -1,0 +1,13 @@
+hero_scene_start_sec: 2.9
+impact_visible_by_sec: 4.6
+opens_with: "NextShift Ledger page in mock mode, then the synthetic gauge columns"
+scene_visible_by_sec: 2.9
+scale_visible_by_sec: 1.1
+synthetic_voice_label: "No spoken audio. Shotlist captions are synthetic text, not a human voice."
+format: file
+format_ref: docs/demo/walkthrough.webm
+note: >
+  Local mock-mode recording from app/scripts/record-demo.mjs.
+  Times are the recorder clock, not a person's viewing.
+  The file is not a YouTube upload and is not the jury demo URL.
+  Route lines in this recording say mock or offline-queue.

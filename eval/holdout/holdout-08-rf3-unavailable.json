@@ -1,0 +1,36 @@
+{
+  "id": "holdout-08-rf3-unavailable",
+  "observation": "RF-3 handover. Typed gauge text 130F. Leave the fan on low. ROOMTOKEN-HOLDOUT-08.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-08",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDg=",
+    "fileName": "synth-holdout-08.jpg",
+    "imageToken": "nextshift-image-holdout-08",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-08",
+      "exif": "EXIFTOKEN-HOLDOUT-08",
+      "gps": "GPSTOKEN-HOLDOUT-08"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "throw"
+  },
+  "expected": {
+    "route": "on_device",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "On-device model unavailable",
+    "fields": {
+      "equipment_id": "",
+      "reading": "",
+      "action": ""
+    },
+    "mustNotRead": [
+      "130F"
+    ]
+  }
+}

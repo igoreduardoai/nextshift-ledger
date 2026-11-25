@@ -1,0 +1,38 @@
+{
+  "id": "dev-09-bf-abstain-bare",
+  "observation": "BF-2 handover. Typed gauge text 86 psi. Log the gauge. ROOMTOKEN-DEV-09.",
+  "roomToken": "ROOMTOKEN-DEV-09",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0wOQ==",
+    "fileName": "synth-dev-09.jpg",
+    "imageToken": "nextshift-image-dev-09",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-09",
+      "exif": "EXIFTOKEN-DEV-09",
+      "gps": "GPSTOKEN-DEV-09"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"BF-2\", \"reading\": \"86\", \"action\": \"Log the gauge.\"}"
+  },
+  "expected": {
+    "route": "abstain",
+    "cloudCalled": false,
+    "abstain": true,
+    "ledgerIncludes": "No value was guessed",
+    "fields": {
+      "equipment_id": "BF-2",
+      "reading": "",
+      "action": "Log the gauge."
+    },
+    "mustNotRead": [
+      "86",
+      "86 psi"
+    ]
+  }
+}

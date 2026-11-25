@@ -1,0 +1,9 @@
+alternatives:
+  - name: "Medical-bill or insurance-denial triage"
+    why_not: "Repeats the earlier firebase-hybrid-claimclarity entry, which already keeps a document on device and sends redacted text to the cloud for a denial. This pass is not another claims triage, and a real bill would be PHI. Synthetic data would not make it a new idea."
+  - name: "Live API voice or camera coach"
+    why_not: "The hybrid on-device page lists bidirectional streaming and the Gemini Live API as unavailable for on-device inference, so a live coach would be a cloud feature with an offline banner. The same free-tier suggestion set points entrants at a voice or camera coach, which makes that shape a likely crowd. That crowd count was not measured."
+  - name: "PDF read-aloud or a tabletop game master"
+    why_not: "On-device inference does not accept PDF input, does not generate speech, and does not support multi-turn chat. Both ideas sit in the same free-tier suggestion set. A game-master transcript also stops on the jury page instead of entering someone's workflow."
+chosen: "NextShift Ledger"
+why_chosen: "A gauge photo plus one typed line is inside what on-device inference actually supports (JPEG or PNG, single turn, text out). The same request is shown in airplane mode and online, and the image is withheld from the cloud in both. The morning engineer opens a text-only CSV in the shift spreadsheet, which is the workflow artifact. It is not a medical bill and not a claims letter."

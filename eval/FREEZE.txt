@@ -1,0 +1,4 @@
+Frozen 2026-11-16 before these files were scored.
+Dev is the gold set (22 synthetic handovers). Holdout is separate (10).
+Do not edit a holdout file to make a failing case pass.
+SHA256SUMS lists every JSON file. The evaluator has no per-id branches.

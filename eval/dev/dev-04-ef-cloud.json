@@ -1,0 +1,35 @@
+{
+  "id": "dev-04-ef-cloud",
+  "observation": "EF-2 handover. Leave the belt guard on. ROOMTOKEN-DEV-04.",
+  "roomToken": "ROOMTOKEN-DEV-04",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0wNA==",
+    "fileName": "synth-dev-04.jpg",
+    "imageToken": "nextshift-image-dev-04",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-04",
+      "exif": "EXIFTOKEN-DEV-04",
+      "gps": "GPSTOKEN-DEV-04"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"EF-2\", \"reading\": \"1800 rpm\", \"action\": \"Leave the belt guard on.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "EF-2",
+      "reading": "1800 rpm",
+      "action": "Leave the belt guard on."
+    },
+    "mustNotRead": []
+  }
+}

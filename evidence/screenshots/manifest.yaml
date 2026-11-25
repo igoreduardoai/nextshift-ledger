@@ -1,0 +1,41 @@
+images:
+  - file: docs/gallery/hero-offline.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Airplane-mode column after ?judge=1 runs the synthetic sample in mock mode. The route line says mock."
+  - file: docs/gallery/hero-online.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Online column for the same synthetic sample. The text badge requests only_in_cloud. The route line says mock."
+  - file: docs/gallery/hero-both.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Both hero columns together, offline and online, in mock mode."
+  - file: docs/gallery/csv-export.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Text-only CSV preview for the morning shift spreadsheet."
+  - file: docs/gallery/privacy-proof-offline.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Airplane-mode proof line: 0 image bytes sent and 0 cloud calls."
+  - file: docs/gallery/privacy-proof-online.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Online proof line: 0 image bytes sent, 1 cloud call, image not included. The call is a mock stand-in."
+  - file: docs/gallery/judge-mode.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Full page opened by ?judge=1 with no second click and no Firebase key."
+  - file: docs/gallery/offline-queue.png
+    kind: screenshot
+    source: playwright
+    generated: false
+    caption: "Offline queue after the synthetic airplane handover is stored. The photo is not in the row."

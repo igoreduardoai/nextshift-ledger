@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+e2e
+test
+test-results
+playwright-report
+.lighthouseci
+scripts

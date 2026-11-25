@@ -1,0 +1,7 @@
+rounds:
+  - date: "2026-11-13"
+    kind: scripted-simulation
+    note: "Vitest and one Playwright smoke test in this package. Scripted checks are not a person, a leaderboard, or two live models."
+  - date: "2026-11-22"
+    kind: scripted-simulation
+    note: "Playwright regenerated the mock-mode screenshot gallery and a local walkthrough. No person, leaderboard, or pair of live models was consulted. This round is scripted and does not count as a real signal."

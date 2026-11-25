@@ -1,0 +1,49 @@
+# winner-gap gate — NextShift Ledger — stage idea
+spec: winner-gap-2026-11-09-v2
+event: #BuildHybridAI 2026 (Google / Firebase)
+
+## Blocking
+- [PASS] B1-storyboard: Hero screen shows input, transformation, and result
+  Hero storyboard names the input, the transformation, and the result.
+  evidence: evidence/hero-storyboard.yaml
+- [PASS] B2-final-action: Final output is delivered into someone's workflow, not left on the jury page
+  Final action is delivered into a workflow as csv_export: Downloads a text-only handover CSV the morning stationary engineer opens in the existing shift spreadsheet.
+  evidence: evidence/final-action.yaml
+- [PASS] B3-sponsor-depth: At least three sponsor capabilities, each with its own critical-path role, plus one unexpected capability
+  5 critical-path capabilities, an unexpected capability, and a with/without plan.
+  evidence: evidence/sponsor-matrix.yaml
+- [PASS] B4-not-obvious: Idea is not the use case the sponsor already advertises, or the unexpected angle is written down
+  Sponsor already advertises the obvious use case; an unexpected angle is written down.
+  evidence: evidence/not-obvious.yaml
+- [PASS] B4-vertical: One named role, one task, one current workaround
+  Vertical user: Night-shift stationary engineer in a commercial high-rise; task and current workaround are written down.
+  evidence: evidence/vertical.yaml
+- [PASS] B6-rules-early: Eligibility, rules, and visibility read from the official source, in CST
+  Official rules read on 2026-11-12 (America/Chicago).
+  evidence: evidence/rules-early.yaml
+- [PASS] B7-external-confirmation: A result is confirmed outside our own checks before D-3
+  External confirmation plan: A person who is not the author loads the Chrome web app, runs the same synthetic gauge JPEG in airplane mode and again online, and confirms both ledger rows say the image stayed on device, the cloud request contains no image part, and the morning-engineer sign-in can open the text-only CSV. by 2026-11-26.
+  evidence: evidence/external-confirmation.yaml
+
+## Advisory
+- [PASS] R-alternatives: Three alternative ideas and the reason this one was chosen
+  Three alternatives are recorded, with the reason this one was chosen.
+  evidence: evidence/alternatives.yaml
+- [FAIL] R-teammate: A teammate was sought at kickoff; nothing was posted without the owner's OK
+  evidence/teammate.yaml: sought_at_kickoff is not true.
+  evidence: evidence/teammate.yaml
+
+Blocking failed: none
+Advisory: 1/2 (0.50); target >= 0.70
+Verdict: PASS
+
+## Warnings
+- ADVISORY_BELOW_TARGET: advisory 1/2 (0.50) is below 0.70.
+
+## Limits
+- A checked box is not evidence. Missing evidence fails the item.
+- Scripted judges are simulations, not proof. This command never calls a model.
+- Without --probe, a health status is a recorded claim, not a live check.
+- Screenshot files are counted, not visually verified.
+- Already-submitted or frozen packages (package.yaml status submitted or frozen) are out of scope and are not scored.
+- GATE_PRIVATE_DENYLIST, when set, is an untracked extra denylist (one substring per line). Do not commit it, and do not write a street address into this repo.

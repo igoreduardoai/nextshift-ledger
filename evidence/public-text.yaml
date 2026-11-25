@@ -1,0 +1,4 @@
+credentials_truthful: true
+private_identity_excluded: true
+organization_address_excluded: true
+note: "SUBMISSION-DRAFT.md names Igor Eduardo and states no other credential. The package text does not add a private identity or a street address. Checked 2026-11-22. The gate scans package text for the substrings in the spec."

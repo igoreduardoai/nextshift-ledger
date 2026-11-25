@@ -1,0 +1,35 @@
+{
+  "id": "dev-13-fcu-cloud",
+  "observation": "FCU-7 handover. Replace the filter. ROOMTOKEN-DEV-13.",
+  "roomToken": "ROOMTOKEN-DEV-13",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xMw==",
+    "fileName": "synth-dev-13.jpg",
+    "imageToken": "nextshift-image-dev-13",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-13",
+      "exif": "EXIFTOKEN-DEV-13",
+      "gps": "GPSTOKEN-DEV-13"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"FCU-7\", \"reading\": \"2.4 in\", \"action\": \"Replace the filter.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "FCU-7",
+      "reading": "2.4 in",
+      "action": "Replace the filter."
+    },
+    "mustNotRead": []
+  }
+}

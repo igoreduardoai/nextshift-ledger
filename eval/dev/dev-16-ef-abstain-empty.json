@@ -1,0 +1,37 @@
+{
+  "id": "dev-16-ef-abstain-empty",
+  "observation": "EF-9 handover. Typed gauge text 1200 rpm. Leave the fan off. ROOMTOKEN-DEV-16.",
+  "roomToken": "ROOMTOKEN-DEV-16",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xNg==",
+    "fileName": "synth-dev-16.jpg",
+    "imageToken": "nextshift-image-dev-16",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-16",
+      "exif": "EXIFTOKEN-DEV-16",
+      "gps": "GPSTOKEN-DEV-16"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{}"
+  },
+  "expected": {
+    "route": "abstain",
+    "cloudCalled": false,
+    "abstain": true,
+    "ledgerIncludes": "No value was guessed",
+    "fields": {
+      "equipment_id": "",
+      "reading": "",
+      "action": ""
+    },
+    "mustNotRead": [
+      "1200 rpm"
+    ]
+  }
+}

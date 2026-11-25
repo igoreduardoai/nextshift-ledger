@@ -1,0 +1,35 @@
+{
+  "id": "dev-18-acc-offline",
+  "observation": "ACC-1 handover. Leave the damper at the mark. ROOMTOKEN-DEV-18.",
+  "roomToken": "ROOMTOKEN-DEV-18",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xOA==",
+    "fileName": "synth-dev-18.jpg",
+    "imageToken": "nextshift-image-dev-18",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-18",
+      "exif": "EXIFTOKEN-DEV-18",
+      "gps": "GPSTOKEN-DEV-18"
+    }
+  },
+  "online": false,
+  "appCheckAllowsCloud": false,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"ACC-1\", \"reading\": \"3.1 inH2O\", \"action\": \"Leave the damper at the mark.\"}"
+  },
+  "expected": {
+    "route": "offline_queue",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "the browser is offline",
+    "fields": {
+      "equipment_id": "ACC-1",
+      "reading": "3.1 inH2O",
+      "action": "Leave the damper at the mark."
+    },
+    "mustNotRead": []
+  }
+}

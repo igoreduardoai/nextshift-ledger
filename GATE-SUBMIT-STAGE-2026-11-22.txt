@@ -1,0 +1,88 @@
+# winner-gap gate — NextShift Ledger — stage submit
+spec: winner-gap-2026-11-09-v2
+event: #BuildHybridAI 2026 (Google / Firebase)
+
+## Blocking
+- [PASS] B1-storyboard: Hero screen shows input, transformation, and result
+  Hero storyboard names the input, the transformation, and the result.
+  evidence: evidence/hero-storyboard.yaml
+- [FAIL] B1-five-second: One person names the product from the hero screen with no narration
+  evidence/five-second.yaml: unaided must be true; what_they_said is missing; witness_role is missing.
+  evidence: evidence/five-second.yaml
+- [PASS] B1-video-impact-20s: Video shows the hero screen and the impact inside the first 20 seconds
+  Hero scene starts at 2.9s and the impact is visible by 4.6s.
+  evidence: evidence/video.yaml
+- [PASS] B2-final-action: Final output is delivered into someone's workflow, not left on the jury page
+  Final action is delivered into a workflow as csv_export: Downloads a text-only handover CSV the morning stationary engineer opens in the existing shift spreadsheet.
+  evidence: evidence/final-action.yaml
+- [PASS] B3-sponsor-depth: At least three sponsor capabilities, each with its own critical-path role, plus one unexpected capability
+  5 critical-path capabilities, each with its own role; image bytes that leave the browser: without 22147, with 0.
+  evidence: evidence/sponsor-matrix.yaml
+- [PASS] B4-not-obvious: Idea is not the use case the sponsor already advertises, or the unexpected angle is written down
+  Sponsor already advertises the obvious use case; an unexpected angle is written down.
+  evidence: evidence/not-obvious.yaml
+- [PASS] B4-vertical: One named role, one task, one current workaround
+  Vertical user: Night-shift stationary engineer in a commercial high-rise; task and current workaround are written down.
+  evidence: evidence/vertical.yaml
+- [FAIL] B5-demo-health: Jury runs the demo in one click without our key, on a stable URL with /health
+  evidence/demo-health.yaml: url must be https.
+  evidence: evidence/demo-health.yaml
+- [PASS] B6-rules-early: Eligibility, rules, and visibility read from the official source, in CST
+  Official rules read on 2026-11-12 (America/Chicago).
+  evidence: evidence/rules-early.yaml
+- [FAIL] B6-rules-submit: Repo and video visibility tested anonymous; license and CST deadline reread
+  evidence/rules-submit.yaml: repo_anonymous_test is not pass; video_anonymous_test is not pass.
+  evidence: evidence/rules-submit.yaml
+- [PASS] B-public-text: Submission text keeps real credentials only and leaves private identity out
+  Public-text declaration is true and the package text has no forbidden substring.
+  evidence: evidence/public-text.yaml
+- [FAIL] B7-external-confirmation: A result is confirmed outside our own checks before D-3
+  evidence/external-confirmation.yaml: a named confirmer or benchmark is missing; evidence_ref must be an https link or a screenshot path inside the package; who_confirmed is missing; confirmed_on must be a date.
+  evidence: evidence/external-confirmation.yaml
+
+## Advisory
+- [PASS] R-alternatives: Three alternative ideas and the reason this one was chosen
+  Three alternatives are recorded, with the reason this one was chosen.
+  evidence: evidence/alternatives.yaml
+- [FAIL] R-teammate: A teammate was sought at kickoff; nothing was posted without the owner's OK
+  evidence/teammate.yaml: sought_at_kickoff is not true.
+  evidence: evidence/teammate.yaml
+- [FAIL] R-iteration: Iteration log against a real signal, not a scripted judge
+  evidence/iteration-log.yaml: 0 real-signal round(s) and 2 scripted. Need at least 3 rounds against a real signal. Scripted judges are simulations, not proof.
+  evidence: evidence/iteration-log.yaml
+- [PASS] R-validation: Recorded pytest, Playwright, axe, Lighthouse, and untouched gold/holdout
+  Recorded validation meets the thresholds. This command did not re-run the suites.
+  evidence: evidence/validation.yaml
+- [PASS] R-screenshots: At least six real screenshots
+  8 screenshot files counted (minimum 6).
+  evidence: evidence/screenshots/manifest.yaml
+- [FAIL] R-built-with: At least twelve true Built With tags, including the sponsor and the flagship
+  missing evidence file evidence/built-with.yaml
+  evidence: evidence/built-with.yaml
+- [FAIL] R-scorecard: Scorecard with numbers and what did not work
+  missing evidence file evidence/scorecard.yaml
+  evidence: evidence/scorecard.yaml
+- [FAIL] R-video-viewer: One real person watched the video and answered three questions
+  evidence/video-viewer.yaml: missing or too short: what_it_does, for_whom, what_impressed, witness_role.
+  evidence: evidence/video-viewer.yaml
+- [PASS] R-video-opening: Video shows scene and scale in the first 20 seconds, labels synthetic voice, and uses the required format
+  Scene and scale are inside 20s, the synthetic-voice label is present, and the format is file.
+  evidence: evidence/video.yaml
+- [PASS] R-not-tiny-pilot: Evidence that this is more than a handful of our own cases
+  32 cases recorded, more than a handful.
+  evidence: evidence/pilot-scale.yaml
+
+Blocking failed: B1-five-second, B5-demo-health, B6-rules-submit, B7-external-confirmation
+Advisory: 5/10 (0.50); target >= 0.70
+Verdict: FAIL
+
+## Warnings
+- ADVISORY_BELOW_TARGET: advisory 5/10 (0.50) is below 0.70.
+
+## Limits
+- A checked box is not evidence. Missing evidence fails the item.
+- Scripted judges are simulations, not proof. This command never calls a model.
+- Without --probe, a health status is a recorded claim, not a live check.
+- Screenshot files are counted, not visually verified.
+- Already-submitted or frozen packages (package.yaml status submitted or frozen) are out of scope and are not scored.
+- GATE_PRIVATE_DENYLIST, when set, is an untracked extra denylist (one substring per line). Do not commit it, and do not write a street address into this repo.

@@ -1,0 +1,35 @@
+{
+  "id": "dev-03-ahu-cloud",
+  "observation": "AHU-4 handover. Check the setpoint. ROOMTOKEN-DEV-03.",
+  "roomToken": "ROOMTOKEN-DEV-03",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0wMw==",
+    "fileName": "synth-dev-03.jpg",
+    "imageToken": "nextshift-image-dev-03",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-03",
+      "exif": "EXIFTOKEN-DEV-03",
+      "gps": "GPSTOKEN-DEV-03"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"AHU-4\", \"reading\": \"52F\", \"action\": \"Check the setpoint.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "AHU-4",
+      "reading": "52F",
+      "action": "Check the setpoint."
+    },
+    "mustNotRead": []
+  }
+}

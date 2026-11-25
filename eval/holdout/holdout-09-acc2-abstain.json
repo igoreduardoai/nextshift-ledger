@@ -1,0 +1,38 @@
+{
+  "id": "holdout-09-acc2-abstain",
+  "observation": "ACC-2 handover. Typed gauge text 64%. Leave the filter in place. ROOMTOKEN-HOLDOUT-09.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-09",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDk=",
+    "fileName": "synth-holdout-09.jpg",
+    "imageToken": "nextshift-image-holdout-09",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-09",
+      "exif": "EXIFTOKEN-HOLDOUT-09",
+      "gps": "GPSTOKEN-HOLDOUT-09"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "normal"
+  },
+  "expected": {
+    "route": "abstain",
+    "cloudCalled": false,
+    "abstain": true,
+    "ledgerIncludes": "No value was guessed",
+    "fields": {
+      "equipment_id": "",
+      "reading": "",
+      "action": ""
+    },
+    "mustNotRead": [
+      "64%",
+      "normal"
+    ]
+  }
+}

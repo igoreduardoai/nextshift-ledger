@@ -1,0 +1,38 @@
+{
+  "id": "dev-07-chwp-abstain-prose",
+  "observation": "CHWP-2 handover. Typed gauge text 86 psi. Log the panel. ROOMTOKEN-DEV-07.",
+  "roomToken": "ROOMTOKEN-DEV-07",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0wNw==",
+    "fileName": "synth-dev-07.jpg",
+    "imageToken": "nextshift-image-dev-07",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-07",
+      "exif": "EXIFTOKEN-DEV-07",
+      "gps": "GPSTOKEN-DEV-07"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "needle looks high"
+  },
+  "expected": {
+    "route": "abstain",
+    "cloudCalled": false,
+    "abstain": true,
+    "ledgerIncludes": "No value was guessed",
+    "fields": {
+      "equipment_id": "",
+      "reading": "",
+      "action": ""
+    },
+    "mustNotRead": [
+      "86 psi",
+      "100 psi"
+    ]
+  }
+}

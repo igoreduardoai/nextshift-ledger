@@ -1,0 +1,49 @@
+sponsor: "Google Firebase"
+flagship: "Firebase AI Logic hybrid inference"
+capabilities:
+  - name: "Firebase AI Logic hybrid inference"
+    on_critical_path: true
+    flagship: true
+    role: "Runs the gauge photo as InferenceMode.ONLY_ON_DEVICE and the handover sentence as InferenceMode.PREFER_ON_DEVICE, which may fall back to the cloud and receives text fields only."
+  - name: "Firebase App Check"
+    on_critical_path: true
+    flagship: false
+    role: "Refuses the cloud generateContent call when the App Check token is missing, while the on-device photo step still finishes with no token and no network."
+  - name: "Cloud Firestore"
+    on_critical_path: true
+    flagship: false
+    role: "Stores the text-only handover so the morning engineer's signed-in session can read it after the night engineer leaves the basement."
+  - name: "Firebase Authentication"
+    on_critical_path: true
+    flagship: false
+    role: "Signs in the night engineer and the morning engineer as two different users so the handover reaches the next shift."
+  - name: "Firebase Remote Config"
+    on_critical_path: true
+    flagship: false
+    role: "Publishes the routing policy that locks the photo step to ONLY_ON_DEVICE and lists which text fields may be sent to the cloud, without a new build."
+unexpected_capability:
+  name: "Firestore security rules as the image-never-written witness"
+  why: "The AI Logic docs point file handling at Cloud Storage and model changes at Remote Config. They do not describe Firestore rules that reject a handover document when it contains an image field. That rejection is the server-side half of the stayed-on-device ledger."
+open_or_local:
+  answer: yes
+  reason: "The photo step uses the sponsor's on-device mode, InferenceMode.ONLY_ON_DEVICE, through the Chrome Prompt API. The text polish is a separate ONLY_IN_CLOUD model and is not given the image. It is not a silent PREFER_ON_DEVICE fallback."
+comparison:
+  plan: "One synthetic JPEG, app/public/synthetic-gauge.jpg. With the photo step forced ONLY_ON_DEVICE, image bytes were counted from the router ledger while the cloud request body was inspected. Without is the decoded byte length of that same JPEG, the size of an image part a cloud call allowed to receive the file would attach. That second payload was built only as a size. It was not sent."
+  metric: "image bytes that leave the browser"
+  without: 22147
+  with: 0
+  of: 1
+  measured_on: "2026-11-13"
+  method: "app/test/image-bytes.test.ts on the committed synthetic JPEG. with = sum of ledger imageBytesSent for the online ONLY_ON_DEVICE route (0) and the cloud request did not contain the image. without = file length in bytes (22147). No network request was made."
+billing_note: "Cloud polish is planned on gemini-3.5-flash-lite via the Gemini Developer API, which the Firebase models page marks billing-not-required and the Gemini Developer API pricing page lists as free of charge on the free tier (read 2026-11-12). The Google Account Quota form is not part of this plan. Vertex / Agent Platform is not used."
+mid_build_note: "2026-11-13: the web app calls the hybrid routing code. App Check is initialized only when the env vars are present. This run had no Firebase project, so Firestore, Authentication, Remote Config, and App Check were not executed against a project. The roles above are the design. They are not a claim that those products ran in this run."
+
+note_2026_11_25: >
+  The page still does not call Cloud Firestore, Firebase Authentication,
+  or Firebase Remote Config. Those three roles above remain design roles,
+  not a claim that the products ran. App Check and AI Logic are in the
+  source. The public host on 2026-11-25 is still mock mode, so those
+  calls were not executed there. The unexpected Firestore-rules capability
+  is also not implemented in this build. The text model in code is
+  PREFER_ON_DEVICE, not ONLY_IN_CLOUD. The open_or_local sentence about
+  a separate ONLY_IN_CLOUD text model is stale relative to the adapter.

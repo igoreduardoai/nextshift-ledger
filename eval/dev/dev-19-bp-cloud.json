@@ -1,0 +1,35 @@
+{
+  "id": "dev-19-bp-cloud",
+  "observation": "BP-1 handover. Leave the bypass cracked. ROOMTOKEN-DEV-19.",
+  "roomToken": "ROOMTOKEN-DEV-19",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0xOQ==",
+    "fileName": "synth-dev-19.jpg",
+    "imageToken": "nextshift-image-dev-19",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-19",
+      "exif": "EXIFTOKEN-DEV-19",
+      "gps": "GPSTOKEN-DEV-19"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"BP-1\", \"reading\": \"90 psig\", \"action\": \"Leave the bypass cracked.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "BP-1",
+      "reading": "90 psig",
+      "action": "Leave the bypass cracked."
+    },
+    "mustNotRead": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "holdout-06-vav30-cloud",
+  "observation": "VAV-30 handover. Leave the reheat valve closed. ROOMTOKEN-HOLDOUT-06.",
+  "roomToken": "ROOMTOKEN-HOLDOUT-06",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWhvbGRvdXQtMDY=",
+    "fileName": "synth-holdout-06.jpg",
+    "imageToken": "nextshift-image-holdout-06",
+    "metadata": {
+      "camera": "SYNTHCAM-HOLDOUT-06",
+      "exif": "EXIFTOKEN-HOLDOUT-06",
+      "gps": "GPSTOKEN-HOLDOUT-06"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "text",
+    "text": "{\"equipment_id\": \"VAV-30\", \"reading\": \"1.8 in\", \"action\": \"Leave the reheat valve closed.\"}"
+  },
+  "expected": {
+    "route": "cloud",
+    "cloudCalled": true,
+    "abstain": false,
+    "ledgerIncludes": "Text fields went to the cloud",
+    "fields": {
+      "equipment_id": "VAV-30",
+      "reading": "1.8 in",
+      "action": "Leave the reheat valve closed."
+    },
+    "mustNotRead": []
+  }
+}

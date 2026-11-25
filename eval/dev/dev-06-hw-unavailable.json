@@ -1,0 +1,36 @@
+{
+  "id": "dev-06-hw-unavailable",
+  "observation": "HW-1 handover. Typed gauge text 160F. Leave the isolation valve closed. ROOMTOKEN-DEV-06.",
+  "roomToken": "ROOMTOKEN-DEV-06",
+  "image": {
+    "mimeType": "image/jpeg",
+    "base64": "bmV4dHNoaWZ0LWltYWdlLWRldi0wNg==",
+    "fileName": "synth-dev-06.jpg",
+    "imageToken": "nextshift-image-dev-06",
+    "metadata": {
+      "camera": "SYNTHCAM-DEV-06",
+      "exif": "EXIFTOKEN-DEV-06",
+      "gps": "GPSTOKEN-DEV-06"
+    }
+  },
+  "online": true,
+  "appCheckAllowsCloud": true,
+  "allowCloudTextPolish": true,
+  "onDevice": {
+    "outcome": "throw"
+  },
+  "expected": {
+    "route": "on_device",
+    "cloudCalled": false,
+    "abstain": false,
+    "ledgerIncludes": "On-device model unavailable",
+    "fields": {
+      "equipment_id": "",
+      "reading": "",
+      "action": ""
+    },
+    "mustNotRead": [
+      "160F"
+    ]
+  }
+}

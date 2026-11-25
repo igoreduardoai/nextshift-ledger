@@ -1,0 +1,16 @@
+# Idea-stage plan only. Nothing here is confirmed yet.
+signal: third_party
+what_confirmed: "A person who is not the author loads the Chrome web app, runs the same synthetic gauge JPEG in airplane mode and again online, and confirms both ledger rows say the image stayed on device, the cloud request contains no image part, and the morning-engineer sign-in can open the text-only CSV."
+confirm_by: "2026-11-26"
+confirmer:
+benchmark:
+status: blocked_no_named_confirmer
+evidence_ref:
+who_confirmed:
+confirmed_on:
+holdout_untouched:
+leaderboard_name:
+day1_baseline:
+iterations: []
+own_checks_only: false
+note: "Mid-build 2026-11-13: still no named third party. No stationary engineer has been interviewed. No post went out. Finding a confirmer may require a public post, and no post goes out without the owner's OK. Submission ends 2026-11-30 14:00 PT. D-3 is 2026-11-27. confirm_by is the day before that checkpoint. Whether anyone will actually do the check is unknown. Rechecked 2026-11-22: confirmer and benchmark are still empty. There is no public benchmark, domain expert, or official dataset named for this handover. Own Vitest and Playwright runs are not external confirmation."
