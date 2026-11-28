@@ -122,6 +122,72 @@ describe("routeHandover", () => {
     expect(result.csv).not.toContain(IMAGE_B64);
   });
 
+  describe("rules fallback when the on-device model is unavailable", () => {
+    it("reads the typed note by rules, labels it, and still fires the cloud rewrite with text only", async () => {
+      const { callers, inCloud } = models({ throwOnDevice: true });
+      const result = await routeHandover(
+        input({ online: true, appCheckAllowsCloud: true, ruleFallback: true }),
+        callers,
+      );
+
+      expect(result.extraction).toBe("rules-fallback");
+      expect(result.fields.equipment_id).toBe("AHU-3");
+      expect(result.fields.reading).toBe("52F");
+      expect(result.fields.action).toBe("check setpoint 55");
+      expect(inCloud).toHaveBeenCalledTimes(1);
+      const cloudRequest = cloudText(inCloud.mock.calls[0][0]);
+      expect(cloudRequest).toContain("equipment_id: AHU-3");
+      expect(cloudRequest).toContain("reading: 52F");
+      expect(cloudRequest).not.toContain("inlineData");
+      expect(cloudRequest).not.toContain(IMAGE_B64);
+      expect(result.visibleLedger).toContain(HEADLINES.onDeviceUnavailableRules);
+      expect(result.visibleLedger).toContain(HEADLINES.textToCloud);
+      expect(result.polishedSentence).toContain("AHU-3");
+      expect(result.imageStayed).toBe("yes");
+      expect(result.ledger.every((row) => row.imageBytesSent === 0)).toBe(true);
+      expect(result.csv).toContain("AHU-3,52F,check setpoint 55");
+      expect(result.csv).not.toContain(IMAGE_B64);
+    });
+
+    it("keeps the offline column queued: rules fill the fields, no cloud call", async () => {
+      const { callers, inCloud } = models({ throwOnDevice: true });
+      const result = await routeHandover(input({ online: false, ruleFallback: true }), callers);
+
+      expect(inCloud).not.toHaveBeenCalled();
+      expect(result.extraction).toBe("rules-fallback");
+      expect(result.fields.reading).toBe("52F");
+      expect(result.visibleLedger).toContain("the browser is offline");
+    });
+
+    it("abstains when the typed note has no number and unit, and does not call the cloud", async () => {
+      const { callers, inCloud } = models({ throwOnDevice: true });
+      const result = await routeHandover(
+        input({
+          online: true,
+          appCheckAllowsCloud: true,
+          ruleFallback: true,
+          observation: "CHWP-1 handover. Leave the suction valve as found.",
+        }),
+        callers,
+      );
+
+      expect(inCloud).not.toHaveBeenCalled();
+      expect(result.abstained).toBe(true);
+      expect(result.fields.reading).toBe("");
+      expect(result.abstainReason).toBe(HEADLINES.readingUnparsed);
+    });
+
+    it("does not use the rules path when the on-device model works", async () => {
+      const { callers } = models();
+      const result = await routeHandover(
+        input({ online: true, appCheckAllowsCloud: true, ruleFallback: true }),
+        callers,
+      );
+      expect(result.extraction).toBe("on-device");
+      expect(result.visibleLedger).not.toContain(HEADLINES.onDeviceUnavailableRules);
+    });
+  });
+
   it("does not call the cloud model when App Check has not allowed it", async () => {
     const { callers, inCloud } = models();
     const result = await routeHandover(

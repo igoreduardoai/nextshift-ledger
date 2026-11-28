@@ -11,6 +11,8 @@ export const HEADLINES = {
   imageMayHaveLeft:
     "Image may have left the device: the photo step reported in-cloud inference.",
   onDeviceUnavailable: "On-device model unavailable. Image was not sent to the cloud.",
+  onDeviceUnavailableRules:
+    "On-device unavailable, using rules fallback. The typed note was read by rules, not by a model. The photo was not read and was not sent to the cloud.",
   policyRefused:
     "Photo step refused because the policy is not only-on-device. Image was not sent.",
   badImageType: "Image type is not JPEG or PNG, so it was not sent to either model.",

@@ -17,6 +17,13 @@ export interface HandoverInput {
   policy: RoutingPolicy;
   observation: string;
   image: GaugeImage | null;
+  /**
+   * When true and the on-device model throws, read equipment, reading, and action
+   * from the typed note with deterministic rules, then continue to the text step.
+   * Default false: the on-device failure ends extraction and nothing is read.
+   * The photo is never sent to a model in this fallback.
+   */
+  ruleFallback?: boolean;
 }
 
 export interface InlineImagePart {
@@ -75,4 +82,6 @@ export interface HandoverResult {
   /** True when the on-device text had no parseable reading. The reading was not guessed. */
   abstained: boolean;
   abstainReason: string;
+  /** Who produced equipment, reading, and action. "none" when nothing was extracted. */
+  extraction: "on-device" | "rules-fallback" | "none";
 }

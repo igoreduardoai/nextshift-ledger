@@ -2,6 +2,7 @@ import { InferenceMode, InferenceSource } from "firebase/ai";
 import { HEADLINES, JPEG, PNG } from "./constants";
 import { base64Bytes, handoverCsv, imageStayFromLedger, visibleLedger } from "./ledger";
 import { parseReading } from "./reading";
+import { extractByRules } from "./rules-extract";
 import type {
   ContentPart,
   GaugeImage,
@@ -150,6 +151,7 @@ function finish(
   polishedSentence: string,
   abstained = false,
   abstainReason = "",
+  extraction: HandoverResult["extraction"] = "none",
 ): HandoverResult {
   const imageStayed = imageStayFromLedger(ledger);
   return {
@@ -161,6 +163,7 @@ function finish(
     imageStayed,
     abstained,
     abstainReason,
+    extraction,
   };
 }
 
@@ -259,6 +262,7 @@ export async function routeHandover(input: HandoverInput, models: HandoverModels
     raw_observation: input.observation,
   };
   const image = usableImage(input.image);
+  let extraction: HandoverResult["extraction"] = "none";
 
   if (input.image && !image) {
     ledger.push(
@@ -292,6 +296,7 @@ export async function routeHandover(input: HandoverInput, models: HandoverModels
     try {
       const result = await models.onDevice.generateContent(parts);
       fields = parseHandoverFields(result.response.text(), input.observation);
+      extraction = "on-device";
       ledger.push(photoFromResponse(result.response.inferenceSource, image));
       if (parseReading(fields.reading) === null) {
         const cleared: HandoverFields = { ...fields, reading: "" };
@@ -311,24 +316,56 @@ export async function routeHandover(input: HandoverInput, models: HandoverModels
             headline: `${HEADLINES.readingUnparsed} ${detail}`,
           }),
         );
-        return finish(ledger, cleared, "", true, HEADLINES.readingUnparsed);
+        return finish(ledger, cleared, "", true, HEADLINES.readingUnparsed, extraction);
       }
     } catch {
-      ledger.push(
-        row({
-          step: "photo",
-          requestedMode: InferenceMode.ONLY_ON_DEVICE,
-          inferenceSource: "not_called",
-          cloudModelCalled: false,
-          imageAttachedToThisCall: false,
-          imageBytesSent: 0,
-          headline: HEADLINES.onDeviceUnavailable,
-        }),
-      );
+      if (input.ruleFallback) {
+        // The photo is not read here and no image goes to any model. Rules read the typed note only.
+        fields = extractByRules(input.observation);
+        extraction = "rules-fallback";
+        ledger.push(
+          row({
+            step: "photo",
+            requestedMode: InferenceMode.ONLY_ON_DEVICE,
+            inferenceSource: "not_called",
+            cloudModelCalled: false,
+            imageAttachedToThisCall: false,
+            imageBytesSent: 0,
+            headline: HEADLINES.onDeviceUnavailableRules,
+          }),
+        );
+        if (parseReading(fields.reading) === null) {
+          const cleared: HandoverFields = { ...fields, reading: "" };
+          ledger.push(
+            row({
+              step: "text_polish",
+              requestedMode: InferenceMode.ONLY_IN_CLOUD,
+              inferenceSource: "not_called",
+              cloudModelCalled: false,
+              imageAttachedToThisCall: false,
+              imageBytesSent: 0,
+              headline: `${HEADLINES.readingUnparsed} Allow-listed text was not sent.`,
+            }),
+          );
+          return finish(ledger, cleared, "", true, HEADLINES.readingUnparsed, extraction);
+        }
+      } else {
+        ledger.push(
+          row({
+            step: "photo",
+            requestedMode: InferenceMode.ONLY_ON_DEVICE,
+            inferenceSource: "not_called",
+            cloudModelCalled: false,
+            imageAttachedToThisCall: false,
+            imageBytesSent: 0,
+            headline: HEADLINES.onDeviceUnavailable,
+          }),
+        );
+      }
     }
   }
 
   const polished = await polishAllowListedText(fields, input, models.inCloud, image?.base64);
   ledger.push(polished.row);
-  return finish(ledger, fields, polished.polishedSentence);
+  return finish(ledger, fields, polished.polishedSentence, false, "", extraction);
 }

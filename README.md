@@ -6,6 +6,10 @@ NextShift Ledger is a Chrome page for that handoff. The hero shows one synthetic
 
 Hybrid inference is the Firebase capability this design uses. The basement is offline, so a cloud-only model cannot read the gauge there. The photo also stays on the device when the network is back, instead of falling through to the cloud. That is a design reason. No stationary engineer has been interviewed, and demand is unknown.
 
+## Fallback when Gemini Nano is unavailable (2026-11-28)
+
+Some Chrome profiles block the built-in model (for example by enterprise policy). The photo step is `ONLY_ON_DEVICE`, so it then throws, and the photo is not read and never goes to the cloud. Before this change nothing was extracted, so the text step had nothing to send and showed "Not called". Now, when the on-device call throws, the page reads equipment, reading, and action from the typed line with deterministic rules (`spike/src/rules-extract.ts`) and says so on screen: "On-device unavailable, using rules fallback." The rules read the typed note, not the photo. A note with no number and unit abstains ("No value was guessed"). The online text step then sends only `equipment_id`, `reading`, and `action` to the Firebase AI Logic hybrid model, which falls back to the cloud model when Nano is missing, and the sentence appears in the page and the CSV. Image bytes sent to the cloud stay 0. The frozen eval sets are unchanged because the fallback is opt-in (`ruleFallback`), and the app turns it on.
+
 ## What the tests showed on 2026-11-16
 
 Node v22.23.4. Mock mode. No Firebase project and no key.

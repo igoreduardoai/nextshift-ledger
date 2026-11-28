@@ -38,6 +38,8 @@ export async function runColumn(
       policy: args.policy,
       observation: args.observation,
       image: args.image,
+      // If Gemini Nano is unavailable, rules read the typed note (not the photo) so the text step can still run.
+      ruleFallback: true,
     },
     { onDevice: args.models.onDevice, inCloud: proof.caller },
   );
@@ -45,22 +47,26 @@ export async function runColumn(
   const photo = result.ledger.find((row) => row.step === "photo");
   const text = result.ledger.find((row) => row.step === "text_polish");
   const mockNote = args.mock ? " · mock" : "";
+  const fallback = result.extraction === "rules-fallback";
+  const fallbackNote = fallback ? " · on-device unavailable, using rules fallback" : "";
+  const skipReason =
+    !text?.cloudModelCalled && text?.headline ? /\(([^)]+)\)\.?$/.exec(text.headline)?.[1] : undefined;
   const textBadge = text?.cloudModelCalled
     ? `Text path: ${text.requestedMode} · source ${text.inferenceSource}${mockNote}`
-    : `Text path: not called · requested ${text?.requestedMode ?? "unreported"}${mockNote}`;
+    : `Text path: not called · requested ${text?.requestedMode ?? "unreported"}${skipReason ? ` · ${skipReason}` : ""}${mockNote}`;
   return {
     kind,
     result,
-    photoBadge: `Photo path: ${photo?.requestedMode ?? "unreported"} · source ${photo?.inferenceSource ?? "unreported"}${mockNote}`,
+    photoBadge: `Photo path: ${photo?.requestedMode ?? "unreported"} · source ${photo?.inferenceSource ?? "unreported"}${fallbackNote}${mockNote}`,
     textBadge,
     proof: proofLine(result, snap.calls, snap.includedImage),
     cloudExcerpt: snap.calls === 0 ? "(no cloud call)" : snap.excerpt,
-    routeLine: columnRouteLine({
+    routeLine: `${columnRouteLine({
       mock: args.mock,
       offline: kind === "airplane",
       photoSource: photo?.inferenceSource,
       textCalled: Boolean(text?.cloudModelCalled),
       textSource: text?.inferenceSource,
-    }),
+    })}${fallback ? " Extraction: rules fallback on the typed note, not the photo." : ""}`,
   };
 }

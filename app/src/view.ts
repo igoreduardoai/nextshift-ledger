@@ -409,6 +409,7 @@ function photoTone(view: ColumnView): [Tone, string] {
   const row = view.result.ledger.find((entry) => entry.step === "photo");
   if (!row) return ["idle", "Not reported"];
   if (row.imageBytesSent > 0) return ["cloud", "Sent to cloud"];
+  if (view.result.extraction === "rules-fallback") return ["wait", "On-device unavailable, rules fallback"];
   return ["ok", view.photoBadge.includes("mock") ? "Kept on device (mock)" : "Kept on device"];
 }
 
@@ -454,6 +455,7 @@ export function paintSummary(refs: AppRefs, airplane: ColumnView, online: Column
   const stayed = bytes === 0;
   const callsA = cloudCalls(airplane);
   const callsO = cloudCalls(online);
+  const fellBack = airplane.result.extraction === "rules-fallback" || online.result.extraction === "rules-fallback";
   refs.summary.replaceChildren(
     el("p", { class: "text-sm font-medium text-muted" }, "Result"),
     el(
@@ -468,6 +470,15 @@ export function paintSummary(refs: AppRefs, airplane: ColumnView, online: Column
       el("li", { class: "flex items-center gap-2" }, icon(PlaneTakeoff, "size-4 text-muted"), `Airplane mode: ${callsA} cloud ${callsA === 1 ? "call" : "calls"}`),
       el("li", { class: "flex items-center gap-2" }, icon(Wifi, "size-4 text-muted"), `Online: ${callsO} cloud ${callsO === 1 ? "call" : "calls"}${callsO > 0 ? ", text only" : ""}`),
     ),
+    ...(fellBack
+      ? [
+          el(
+            "p",
+            { class: "mt-3 text-xs text-muted", "data-testid": "fallback-notice" },
+            "On-device model unavailable in this browser. Equipment, reading, and action came from rules on the typed line. The photo was not read and was not sent.",
+          ),
+        ]
+      : []),
   );
   const label = refs.run.lastChild;
   if (label) label.textContent = "Run again";
