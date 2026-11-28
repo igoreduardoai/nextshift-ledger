@@ -24,7 +24,7 @@ export function attachCloudProof(model: HybridCaller, imageBase64: string): Clou
         if ((imageBase64.length > 0 && blob.includes(imageBase64)) || blob.includes("inlineData")) {
           includedImage = true;
         }
-        excerpt = blob.slice(0, 180);
+        excerpt = blob.slice(0, 400);
         return model.generateContent(request);
       },
     },
