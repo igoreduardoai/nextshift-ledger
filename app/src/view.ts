@@ -415,6 +415,7 @@ function photoTone(view: ColumnView): [Tone, string] {
 
 function textTone(view: ColumnView): [Tone, string] {
   const row = view.result.ledger.find((entry) => entry.step === "text_polish");
+  if (row?.inferenceSource === "error") return ["wait", "Cloud call failed"];
   if (row?.cloudModelCalled) return ["cloud", "Cloud, text only"];
   if (view.kind === "airplane") return ["wait", "Queued offline"];
   return ["idle", "Not called"];
@@ -468,7 +469,7 @@ export function paintSummary(refs: AppRefs, airplane: ColumnView, online: Column
       "ul",
       { class: "mt-3 space-y-1.5 text-sm" },
       el("li", { class: "flex items-center gap-2" }, icon(PlaneTakeoff, "size-4 text-muted"), `Airplane mode: ${callsA} cloud ${callsA === 1 ? "call" : "calls"}`),
-      el("li", { class: "flex items-center gap-2" }, icon(Wifi, "size-4 text-muted"), `Online: ${callsO} cloud ${callsO === 1 ? "call" : "calls"}${callsO > 0 ? ", text only" : ""}`),
+      el("li", { class: "flex items-center gap-2" }, icon(Wifi, "size-4 text-muted"), `Online: ${callsO} cloud ${callsO === 1 ? "call" : "calls"}${callsO > 0 ? (online.result.ledger.some((row) => row.inferenceSource === "error") ? ", failed" : ", text only") : ""}`),
     ),
     ...(fellBack
       ? [
