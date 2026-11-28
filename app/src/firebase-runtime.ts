@@ -32,6 +32,28 @@ export function installAppCheckDebugToken(token: string | null, dev: boolean): v
   self.FIREBASE_APPCHECK_DEBUG_TOKEN = token;
 }
 
+export const APPCHECK_DEBUG_STORAGE_KEY = "nextshift.appcheck.debug";
+
+/**
+ * Recording-only escape hatch for a production build. It does nothing unless the
+ * person at the keyboard set localStorage["nextshift.appcheck.debug"] in this browser.
+ * The value is "true" (the SDK prints a new debug token in the console, to be registered
+ * in the Firebase console) or an already registered debug token. Nothing is baked into
+ * the bundle, and a token that is not registered in Firebase is rejected by App Check.
+ */
+export function installStoredDebugToken(storage: Pick<Storage, "getItem"> | undefined): boolean {
+  let stored: string | null = null;
+  try {
+    stored = storage?.getItem(APPCHECK_DEBUG_STORAGE_KEY)?.trim() || null;
+  } catch {
+    stored = null;
+  }
+  if (!stored) return false;
+  const self = globalThis as typeof globalThis & { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean };
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN = stored === "true" ? true : stored;
+  return true;
+}
+
 /**
  * Starts Firebase only when the caller already decided config is present.
  * The debug token is handed to the Firebase SDK and is not returned.
@@ -43,6 +65,10 @@ export function startFirebase(
 ): StartedFirebase {
   const dev = options?.dev ?? import.meta.env.DEV;
   installAppCheckDebugToken(settings.debugToken, dev);
+  const storedDebug =
+    !dev && !settings.debugToken
+      ? installStoredDebugToken(typeof localStorage === "undefined" ? undefined : localStorage)
+      : false;
   const app = initializeApp({
     apiKey: config.apiKey,
     authDomain: config.authDomain,
@@ -72,7 +98,11 @@ export function startFirebase(
       settings.provider === "enterprise"
         ? "App Check initialized with reCAPTCHA Enterprise."
         : "App Check initialized with a classic reCAPTCHA v3 provider.";
-    const tokenNote = settings.debugToken ? " A debug token is present and is not shown." : "";
+    const tokenNote = settings.debugToken
+      ? " A debug token is present and is not shown."
+      : storedDebug
+        ? " A browser-local debug token is in use and is not shown."
+        : "";
     return { app, appCheck, appCheckNote: `${providerNote}${tokenNote}` };
   } catch (error) {
     const message = error instanceof Error ? error.message : "App Check failed to start.";

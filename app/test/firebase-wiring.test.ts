@@ -43,7 +43,12 @@ vi.mock("firebase/app-check", () => ({
 import { initializeApp } from "firebase/app";
 import { getToken, initializeAppCheck, ReCaptchaEnterpriseProvider, ReCaptchaV3Provider } from "firebase/app-check";
 import { describeRuntime, readAppCheckSettings, readFirebaseWebConfig } from "../src/env";
-import { cloudAllowed, prepareFirebaseModels, startFirebase } from "../src/firebase-runtime";
+import {
+  cloudAllowed,
+  installStoredDebugToken,
+  prepareFirebaseModels,
+  startFirebase,
+} from "../src/firebase-runtime";
 
 const config = {
   apiKey: "test-api-key",
@@ -205,5 +210,27 @@ describe("Firebase runtime", () => {
     expect(provider).not.toBeInstanceOf(ReCaptchaV3Provider);
     expect(started.appCheckNote).toContain("reCAPTCHA Enterprise");
     expect(started.appCheckNote).not.toContain("classic reCAPTCHA v3");
+  });
+});
+
+describe("installStoredDebugToken", () => {
+  beforeEach(() => {
+    delete (globalThis as { FIREBASE_APPCHECK_DEBUG_TOKEN?: unknown }).FIREBASE_APPCHECK_DEBUG_TOKEN;
+  });
+
+  it("does nothing when the browser has no stored value", () => {
+    expect(installStoredDebugToken({ getItem: () => null })).toBe(false);
+    expect(installStoredDebugToken(undefined)).toBe(false);
+    expect((globalThis as { FIREBASE_APPCHECK_DEBUG_TOKEN?: unknown }).FIREBASE_APPCHECK_DEBUG_TOKEN).toBeUndefined();
+  });
+
+  it("asks the SDK to generate a debug token when the stored value is true", () => {
+    expect(installStoredDebugToken({ getItem: () => "true" })).toBe(true);
+    expect((globalThis as { FIREBASE_APPCHECK_DEBUG_TOKEN?: unknown }).FIREBASE_APPCHECK_DEBUG_TOKEN).toBe(true);
+  });
+
+  it("passes a stored registered token to the SDK", () => {
+    expect(installStoredDebugToken({ getItem: () => "abc-123" })).toBe(true);
+    expect((globalThis as { FIREBASE_APPCHECK_DEBUG_TOKEN?: unknown }).FIREBASE_APPCHECK_DEBUG_TOKEN).toBe("abc-123");
   });
 });
