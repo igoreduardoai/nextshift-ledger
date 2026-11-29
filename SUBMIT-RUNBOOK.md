@@ -69,3 +69,8 @@ Docs and the Devpost draft were brought in line with the 2026-11-25
 host check. `npm run build` writes `dist/health` from the Vite config
 so a configured deploy can serve `mode=firebase`. Video script v3 is
 in `docs/demo/VIDEO-SCRIPT-v3.md`. The audit is `AUDIT-2026-11-25.md`.
+
+
+## Status 2026-11-28
+
+Script v4 (`docs/demo/VIDEO-SCRIPT-v4.md`) recorded as screen captures of the live page; video public at https://youtu.be/PZI69-Nfj24. Host is mode=firebase. Remaining: make repo public, fill Devpost form, submit, save proof.

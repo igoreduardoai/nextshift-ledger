@@ -82,3 +82,12 @@ These are not done. This draft does not do them.
 ## License
 
 Apache-2.0. The file is `LICENSE` in this package.
+
+
+## Update 2026-11-28 (supersedes the mock-host and pre-fallback statements above)
+
+- The hosted page https://nextshift-ledger.vercel.app now serves `mode=firebase` (`GET /health`). The 2026-11-25 mock-host statements above are out of date.
+- Gemini Nano was unavailable (browser policy) on the recording machine. The page shows "On-device unavailable, rules fallback"; the typed line is read by rules; the photo is not read and not sent; the text step uses Firebase AI Logic hybrid inference in the cloud with only equipment_id, reading, and action. Image bytes sent to the cloud: 0.
+- No claim is made that the photo was read on device in any recording.
+- A browser-local App Check debug token option exists in code; nothing is committed or bundled.
+- Demo video (public, about 1:44, AI-generated voice labeled on screen): https://youtu.be/PZI69-Nfj24
